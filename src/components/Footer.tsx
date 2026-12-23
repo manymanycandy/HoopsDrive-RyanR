@@ -13,9 +13,9 @@ const Footer = () => {
         },
         {
             title: "More", links: [
-                { label: "Training Guide", path: "/gear" },
+                { label: "Training Guide", path: "/training" },
                 { label: "Minigame", path: "/minigame" },
-                { label: "Ask AI", path: "/ask-ai" },
+                { label: "Ask Bounce", path: "/ask-ai" },
             ]
         },
     ];

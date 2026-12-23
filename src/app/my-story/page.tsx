@@ -3,46 +3,46 @@
 import { motion } from "framer-motion";
 import Layout from "@/components/Layout";
 import AnimatedSection from "@/components/AnimatedSection";
-import storyImage from "@/assets/story-reflection.jpg";
-import teamHuddle from "@/assets/team-huddle.jpg";
-import courtOverhead from "@/assets/court-overhead.jpg";
+import Image from "next/image";
+import portrait from "@/assets/story/ryan.jpg";
+import drive from "@/assets/story/bbal1.jpg";
+import dribble from "@/assets/story/bbal2.jpg";
+import shot from "@/assets/story/shot.png";
+import team from "@/assets/story/team.png";
+import champions from "@/assets/story/champions.png";
+
 import { Heart, Star, Shield, Flame, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 const timelineEvents = [
   {
-    year: "The Beginning",
-    title: "A Shy Kid With No Voice",
-    content:
-      "I was the kid who sat in the back of the room, afraid to speak up. Every social situation felt like a mountain. I didn't believe I had anything worth sharing with the world.",
+    year: "Before basketball",
+    title: "The back of the room",
+    content: "I liked sitting in the back because there was less chance someone would call on me. Even when I had something to say, I’d usually wait for someone else to say it first.",
     icon: Shield,
   },
   {
-    year: "The Discovery",
-    title: "Finding The Court",
-    content:
-      "One afternoon, a friend dragged me to a local basketball court. I couldn't dribble, couldn't shoot, couldn't keep up. But something about the rhythm of the ball bouncing, the squeak of sneakers — it spoke to me.",
+    year: "At the court",
+    title: "A friend got me to go",
+    content: "One afternoon a friend took me to a local court. I could barely dribble. Trying to do that and keep track of where everyone else was going at the same time seemed ridiculous.",
     icon: Star,
   },
   {
-    year: "The Struggle",
-    title: "Failing Forward",
-    content:
-      "I missed more shots than I made. I got picked last. I fell down, again and again. But each time I got back up, I felt something shift inside me. The court became my safe space to fail and grow.",
+    year: "Getting picked last",
+    title: "I knew why, but it still stung",
+    content: "I missed a lot of shots and had trouble keeping up. I understood why people picked other players first. It was still awkward standing there waiting for somebody to take me.",
     icon: Flame,
   },
   {
-    year: "The Breakthrough",
-    title: "Finding My Confidence",
-    content:
-      "Slowly, the discipline of practice, the thrill of improvement, and the bond of teamwork started changing me off the court too. I spoke up more. I stopped hiding. Basketball taught me that effort matters more than talent.",
+    year: "Playing together",
+    title: "It was easier to talk during a game",
+    content: "There’s something convenient about basketball when you’re shy. You already have something to talk about. You can ask for the ball or tell a teammate who you’re guarding. I got used to speaking up that way, and eventually it felt a little easier away from the court, too.",
     icon: Heart,
   },
   {
     year: "Today",
-    title: "Building This Platform",
-    content:
-      "This website is my way of passing it forward. I want every young person who feels unsure of themselves to know: pick up a basketball, step onto a court, and you might just find the version of yourself you've been looking for.",
+    title: "Why I made HoopsDrive",
+    content: "I kept thinking about how many things you’re expected to know when you join a game. Where do you stand? When should you pass? I wanted a place where someone could look up those questions before heading out to play.",
     icon: ArrowRight,
   },
 ];
@@ -50,53 +50,41 @@ const timelineEvents = [
 const MyStory = () => {
   return (
     <Layout>
-      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden pt-20">
-        <div className="absolute inset-0">
-          <img src={storyImage.src} alt="Reflective basketball moment" className="w-full h-full object-cover" width={1024} height={1024} />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/40 to-transparent" />
-        </div>
-
-        <div className="relative z-10 container mx-auto px-4 md:px-6">
+      <section className="mx-auto grid max-w-6xl items-center gap-8 px-6 pt-24 md:grid-cols-2">
+        <Image src={portrait} alt="Black and white portrait of Ryan Ruedas" loading="eager" sizes="(min-width:768px) 500px, 95vw" className="aspect-[5/4] w-full rounded-xl object-cover object-[center_24%] md:order-last md:aspect-[4/5]" />
+        <div>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
             className="max-w-2xl"
           >
-            <span className="text-xs font-body font-semibold uppercase tracking-widest text-primary">My Journey</span>
+            <span className="text-xs font-body font-semibold uppercase tracking-widest text-primary">By Ryan Ruedas</span>
             <h1 className="font-display text-5xl md:text-7xl text-foreground mt-3 leading-none">
-              WHY I BUILT <span className="text-gradient-orange">THIS</span>
+              HOW I GOT INTO <span className="text-gradient-orange">BASKETBALL</span>
             </h1>
-            <p className="mt-6 text-lg text-muted-foreground font-body leading-relaxed max-w-lg">
-              This isn't just a basketball website. It's a reflection of my personal transformation — from a kid who was afraid of the spotlight to someone
-              who now wants to shine it on others.
-            </p>
+            <p className="mt-6 text-lg text-zinc-300 font-body leading-relaxed max-w-lg">
+              I’m Ryan Ruedas. I used to get nervous about speaking up in a room full of people. Then a friend got me to play a game where I had to ask people to pass me the ball.</p>
           </motion.div>
-        </div>
-      </section>
-      <section className="py-20 md:py-28 border-b border-border/30">
-        <div className="container mx-auto px-4 md:px-6">
-          <AnimatedSection className="max-w-3xl mx-auto text-center">
-            <h2 className="font-display text-3xl md:text-5xl text-foreground">
-              HOOPIN AINT JUST THE DREAM, ITS <span className="text-gradient-orange"> ABOUT HOW I BALL</span>.
-            </h2>
-            <p className="mt-6 text-muted-foreground font-body leading-relaxed">
-              When I first picked up a basketball, I didn't know it would change my life. I wasn't looking for a sport — I was looking for myself. And in
-              the bounce of the ball, in the challenge of getting better, I found what I'd been searching for.
-            </p>
-          </AnimatedSection>
         </div>
       </section>
       <section className="py-20 md:py-32">
         <div className="container mx-auto px-4 md:px-6">
           <AnimatedSection className="text-center mb-16">
-            <span className="text-xs font-body font-semibold uppercase tracking-widest text-primary">My Timeline</span>
-            <h2 className="font-display text-4xl md:text-5xl text-foreground mt-3">
-              THE PATH TO <span className="text-gradient-orange">CONFIDENCE</span>
-            </h2>
+            <h2 className="font-display text-4xl md:text-5xl">What kept me <span className="text-gradient-orange">coming back</span></h2>
           </AnimatedSection>
 
+          <div className="mx-auto mb-16 grid max-w-4xl grid-cols-3 gap-2 sm:gap-5">
+            {[
+              { src: dribble, alt: "Dribbling through cones" },
+              { src: drive, alt: "Gathering the ball on a drive" },
+              { src: shot, alt: "Setting up a shot" },
+            ].map(({ src, alt }) => (
+              <a key={src.src} href={src.src} className="overflow-hidden rounded-lg">
+                <Image src={src} alt={alt} sizes="(min-width:960px) 290px, 32vw" className="aspect-[3/5] w-full object-cover motion-safe:transition-transform motion-safe:hover:scale-105" />
+              </a>
+            ))}
+          </div>
           <div className="relative max-w-3xl mx-auto">
             <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-border md:-translate-x-px" />
 
@@ -129,24 +117,19 @@ const MyStory = () => {
           </div>
         </div>
       </section>
-      <section className="relative py-20 overflow-hidden">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-xl overflow-hidden">
-            <motion.div whileHover={{ scale: 1.02 }} className="relative h-64 lg:h-96">
-              <img src={teamHuddle.src} alt="Team unity" className="w-full h-full object-cover" loading="lazy" width={800} height={600} />
-              <div className="absolute inset-0 bg-primary/20" />
-            </motion.div>
+      <section className="mx-auto max-w-5xl px-5">
+        <h2 className="mb-6 font-display text-4xl">Next Level Basketball <span className="text-primary">· SPBL U16</span></h2>
+        <Image src={team} alt="Players and coaches together at the SPBL awards ceremony" className="mb-6 w-full rounded-xl" />
+        <div>
+          <div className="grid items-stretch overflow-hidden rounded-xl bg-card md:grid-cols-2">
+            <Image src={champions} alt="Saigon Premier Basketball League U16 boys champions, Next Level Basketball" className="h-full w-full object-contain" />
             <div className="bg-card p-8 lg:p-12 flex flex-col justify-center">
               <AnimatedSection>
-                <h3 className="font-display text-3xl text-foreground">A MESSAGE TO YOU</h3>
+                <h3 className="font-display text-3xl text-foreground">If you’re new to the game</h3>
                 <p className="mt-4 text-muted-foreground font-body leading-relaxed">
-                  If you're reading this and you feel unsure of yourself — if you feel like you're not enough — I want you to know that you are. Sometimes
-                  all it takes is finding the right thing that makes you feel alive. For me, that was basketball.
-                </p>
+                  If a friend asks you to play, tell them you’re still learning. Ask them to show you where to go when you don’t have the ball. That’s most of the game, anyway.</p>
                 <p className="mt-4 text-muted-foreground font-body leading-relaxed">
-                  Don't wait for confidence to come to you. Go find it. Step outside your comfort zone. Pick up a ball. Join a team. Make mistakes. Get
-                  better. And one day, you'll look back and realize how far you've come.
-                </p>
+                  And if you’re the one bringing a friend along, pass them the ball again after they miss. I know how much that matters.</p>
               </AnimatedSection>
             </div>
           </div>
@@ -156,9 +139,8 @@ const MyStory = () => {
         <div className="container mx-auto px-4 md:px-6 text-center">
           <AnimatedSection>
             <h2 className="font-display text-4xl md:text-5xl text-foreground">
-              YOUR COURT IS <span className="text-gradient-orange">WAITING</span>
+              Want to work on <span className="text-gradient-orange">the basics?</span>
             </h2>
-            <p className="mt-4 text-muted-foreground font-body max-w-md mx-auto">Start exploring, start learning, and start your own story.</p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="inline-block">
                 <Link

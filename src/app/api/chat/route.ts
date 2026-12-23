@@ -1,23 +1,21 @@
+import { z } from 'zod';
 import { NextResponse } from 'next/server';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
 
-const GROQ_MODELS = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+const GROQ_MODELS = ['openai/gpt-oss-20b', 'openai/gpt-oss-120b'];
 
-function isGroqModel(model: string) {
-  return GROQ_MODELS.includes(model);
-}
-
-async function callGemini(contents: unknown[], model: string): Promise<string> {
+async function callGemini(contents: unknown[], model: string, instruction: string): Promise<string> {
   if (!GEMINI_API_KEY) throw new Error('Server missing GEMINI_API_KEY');
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
   const resp = await fetch(url, {
-    method: 'POST',
+    method: 'POST', signal: AbortSignal.timeout(8000),
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
       contents,
+      systemInstruction: { parts: [{ text: instruction }] },
       generationConfig: { temperature: 0.7, maxOutputTokens: 700 },
     }),
   });
@@ -31,7 +29,7 @@ async function callGemini(contents: unknown[], model: string): Promise<string> {
   return answer;
 }
 
-async function callGroq(contents: unknown[], model: string): Promise<string> {
+async function callGroq(contents: unknown[], model: string, instruction: string): Promise<string> {
   if (!GROQ_API_KEY) throw new Error('Server missing GROQ_API_KEY');
 
   // Convert Gemini-style contents sang OpenAI messages
@@ -41,12 +39,12 @@ async function callGroq(contents: unknown[], model: string): Promise<string> {
   }));
 
   const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST',
+    method: 'POST', signal: AbortSignal.timeout(8000),
     headers: {
       'content-type': 'application/json',
       Authorization: `Bearer ${GROQ_API_KEY}`,
     },
-    body: JSON.stringify({ model, messages, temperature: 0.7, max_tokens: 700 }),
+    body: JSON.stringify({ model, messages: [{ role: "system", content: instruction }, ...messages], temperature: 0.7, max_completion_tokens: 1800, reasoning_effort: 'low' }),
   });
 
   const json = await resp.json().catch(() => ({}));
@@ -57,25 +55,32 @@ async function callGroq(contents: unknown[], model: string): Promise<string> {
   return answer;
 }
 
+const requestSchema = z.object({
+  level: z.enum(["Beginner", "Intermediate", "Advanced", "all"]).default("all"),
+  position: z.enum(["Undecided", "Point guard", "Shooting guard", "Small forward", "Power forward", "Center"]).default("Undecided"),
+  contents: z.array(z.object({
+    role: z.enum(["user", "model"]),
+    parts: z.array(z.object({ text: z.string().trim().min(1).max(8000) })).length(1),
+  })).min(1).max(13),
+});
+
 export async function POST(req: Request) {
-  try {
-    const body = await req.json();
-    const { contents, model } = body;
-
-    if (!contents || !Array.isArray(contents)) {
-      return NextResponse.json({ error: 'Invalid request payload.' }, { status: 400 });
-    }
-
-    const activeModel: string = model || 'gemini-3-flash-preview';
-
-    const answer = isGroqModel(activeModel)
-      ? await callGroq(contents, activeModel)
-      : await callGemini(contents, activeModel);
-
-    return NextResponse.json({ answer });
-  } catch (error: unknown) {
-    const msg = error instanceof Error ? error.message : 'Internal Server Error';
-    console.error('Chat API Error:', msg);
-    return NextResponse.json({ error: msg }, { status: 500 });
+  const parsed = requestSchema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success || parsed.data.contents.at(-1)?.role !== "user") {
+    return NextResponse.json({ error: "Invalid question" }, { status: 400 });
   }
+  const { level, position, contents } = parsed.data;
+  const instruction = `You are Bounce, HoopsDrive’s friendly AI basketball coach. Answer basketball questions and follow-ups in concise English. Politely redirect unrelated questions. Give practical examples, admit uncertainty and never invent statistics. Player level: ${level}. Position: ${position}.`;
+  const providers = [
+    ...GROQ_MODELS.map(model => () => callGroq(contents, model, instruction)),
+    () => callGemini(contents, "gemini-flash-latest", instruction),
+  ];
+  for (const generate of providers) {
+    try {
+      return NextResponse.json({ answer: await generate() });
+    } catch {
+      if (req.signal.aborted) break;
+    }
+  }
+  return NextResponse.json({ error: "Coach unavailable" }, { status: 503 });
 }

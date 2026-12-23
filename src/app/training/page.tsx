@@ -1,5 +1,6 @@
 "use client";
 
+import { usePreferredLevel } from "@/lib/profile";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Layout from "@/components/Layout";
@@ -188,7 +189,7 @@ const levelColors: Record<string, string> = {
 
 const Training = () => {
   const [activeCategory, setActiveCategory] = useState("all");
-  const [activeLevel, setActiveLevel] = useState<string>("all");
+  const [activeLevel, setActiveLevel] = usePreferredLevel();
 
   const filtered = lessons.filter((l) => {
     const catMatch = activeCategory === "all" || l.category === activeCategory;
@@ -217,7 +218,7 @@ const Training = () => {
       </section>
 
       {/* Sticky Filters */}
-      <section className="pb-4 sticky top-16 md:top-20 z-30 bg-background/90 backdrop-blur-xl border-b border-border/30">
+      <section className="py-4 sticky top-16 md:top-20 z-30 bg-background/90 backdrop-blur-xl border-b border-border/30">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
             {categories.map((cat) => (
@@ -253,18 +254,8 @@ const Training = () => {
         </div>
       </section>
 
-      {/* Notice */}
-      <section className="pt-6">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="p-4 rounded-lg bg-secondary/50 border border-border/30 mb-8">
-            <p className="text-xs text-muted-foreground font-body">
-              📹 Videos below are placeholder thumbnails. Replace the <code className="text-primary">videoId</code> in{" "}
-              <code className="text-primary">src/app/training/page.tsx</code> with real YouTube video IDs to embed them.
-              Always ensure videos are legal to embed.
-            </p>
-          </div>
-        </div>
-      </section>
+
+
 
       {/* Video Grid */}
       <section className="pb-20 md:pb-32">
@@ -287,7 +278,7 @@ const Training = () => {
                     {/* Thumbnail / Video area */}
                     {lesson.videoId !== "placeholder" ? (
                       <div className="relative w-full aspect-video">
-                        <iframe
+                        <iframe loading="lazy"
                           src={`https://www.youtube.com/embed/${lesson.videoId}`}
                           title={lesson.title}
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

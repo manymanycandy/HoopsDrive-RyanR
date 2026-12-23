@@ -10,7 +10,7 @@ const navLinks = [
     { path: "/learn", label: "Learn" },
     { path: "/training", label: "Training" },
     { path: "/minigame", label: "Minigame" },
-    { path: "/ask-ai", label: "Ask AI" },
+    { path: "/profile", label: "My Profile" },
 ];
 
 const Navbar = () => {
@@ -24,18 +24,16 @@ const Navbar = () => {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    useEffect(() => {
-        setIsOpen(false);
-    }, [pathname]);
+
 
     return (
         <motion.nav
-            initial={{ y: -100 }}
+            initial={false}
             animate={{ y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
                 ? "bg-background/90 backdrop-blur-xl border-b border-border/50 shadow-lg shadow-background/50"
-                : "bg-transparent"
+                : "bg-background/70 backdrop-blur-xl border-b border-white/5"
                 }`}
         >
             <div className="container mx-auto px-4 md:px-6">
@@ -58,7 +56,8 @@ const Navbar = () => {
                             <Link
                                 key={link.path}
                                 href={link.path}
-                                className="relative px-4 py-2 text-sm font-body font-medium tracking-wide uppercase"
+                                onClick={() => setIsOpen(false)}
+                                className="relative px-2 xl:px-4 py-2 text-sm font-body font-medium tracking-wide uppercase"
                             >
                                 <span
                                     className={`transition-colors duration-300 ${pathname === link.path
@@ -118,6 +117,7 @@ const Navbar = () => {
                                 >
                                     <Link
                                         href={link.path}
+                                onClick={() => setIsOpen(false)}
                                         className={`block py-3 px-4 rounded-lg text-sm font-body font-medium uppercase tracking-wide transition-colors ${pathname === link.path
                                             ? "text-primary bg-primary/10"
                                             : "text-muted-foreground hover:text-foreground hover:bg-secondary"

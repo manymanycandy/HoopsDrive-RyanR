@@ -1,5 +1,6 @@
 "use client";
 
+import { usePreferredLevel } from "@/lib/profile";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Layout from "@/components/Layout";
@@ -174,7 +175,7 @@ const difficultyColors: Record<string, string> = {
 
 const Learn = () => {
   const [activeCategory, setActiveCategory] = useState("all");
-  const [activeDifficulty, setActiveDifficulty] = useState<string>("all");
+  const [activeDifficulty, setActiveDifficulty] = usePreferredLevel();
 
   const filtered = lessons.filter((l) => {
     const catMatch = activeCategory === "all" || l.category === activeCategory;
@@ -198,7 +199,7 @@ const Learn = () => {
         </div>
       </section>
 
-      <section className="pb-4 sticky top-16 md:top-20 z-30 bg-background/90 backdrop-blur-xl border-b border-border/30">
+      <section className="py-4 sticky top-16 md:top-20 z-30 bg-background/90 backdrop-blur-xl border-b border-border/30">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
             {categories.map((cat) => (
@@ -232,16 +233,7 @@ const Learn = () => {
         </div>
       </section>
 
-      <section className="pt-6">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="p-4 rounded-lg bg-secondary/50 border border-border/30 mb-8">
-            <p className="text-xs text-muted-foreground font-body">
-              📹 Videos below are placeholder thumbnails. Replace the <code className="text-primary">videoId</code> with real YouTube video IDs of
-              royalty-free, embeddable educational content. Always ensure videos are legal to embed.
-            </p>
-          </div>
-        </div>
-      </section>
+
 
       <section className="pb-20 md:pb-32">
         <div className="container mx-auto px-4 md:px-6">
@@ -259,7 +251,7 @@ const Learn = () => {
                   <motion.div whileHover={{ y: -6 }} className="group rounded-xl overflow-hidden bg-gradient-card border border-border/50 h-full flex flex-col">
                     {lesson.videoId !== "placeholder" ? (
                       <div className="relative w-full aspect-video">
-                        <iframe
+                        <iframe loading="lazy"
                           src={`https://www.youtube.com/embed/${lesson.videoId}`}
                           title={lesson.title}
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

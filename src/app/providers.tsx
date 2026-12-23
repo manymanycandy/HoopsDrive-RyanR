@@ -1,5 +1,7 @@
 "use client";
 
+import Bounce from "@/components/Bounce";
+import { MotionConfig } from "framer-motion";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "next-themes";
 import { useState } from "react";
@@ -14,7 +16,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <Sonner />
-          {children}
+          <MotionConfig reducedMotion="user">{children}<Bounce /></MotionConfig>
         </TooltipProvider>
       </QueryClientProvider>
     </ThemeProvider>
